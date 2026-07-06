@@ -1,0 +1,68 @@
+services:
+  # ============================================================================
+  # Option 1 (Recommended): All-in-One Docker Web Service (Frontend + Backend)
+  # Fits on Render's Free Tier! No CORS configuration needed.
+  # ============================================================================
+  - type: web
+    name: resume-tailor-ai
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: AI_PROVIDER
+        value: mock
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OLLAMA_BASE_URL
+        value: http://localhost:11434
+      - key: OLLAMA_MODEL
+        value: llama3.1
+      - key: ENABLE_COMPANY_RESEARCH
+        value: "false"
+      - key: SEARCH_API_KEY
+        sync: false
+      - key: MAX_FILE_MB
+        value: "30"
+      - key: MAX_PAGES
+        value: "20"
+      - key: LIBREOFFICE_BIN
+        value: libreoffice
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: LOG_LEVEL
+        value: INFO
+
+  # ============================================================================
+  # Option 2 (Alternative): Separate Services (Python Backend + Static Frontend)
+  # Uncomment below if you prefer hosting frontend on Render's CDN Static Site.
+  # ============================================================================
+  # - type: web
+  #   name: resume-tailor-backend
+  #   env: python
+  #   plan: free
+  #   rootDir: backend
+  #   buildCommand: pip install -r requirements.txt
+  #   startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  #   healthCheckPath: /healthz
+  #   envVars:
+  #     - key: AI_PROVIDER
+  #       value: mock
+  #     - key: CORS_ORIGINS
+  #       value: "https://resume-tailor-frontend.onrender.com"
+  #     - key: OPENAI_API_KEY
+  #       sync: false
+  #
+  # - type: web
+  #   name: resume-tailor-frontend
+  #   env: static
+  #   rootDir: frontend
+  #   buildCommand: npm install && npm run build
+  #   staticPublishPath: ./dist
+  #   envVars:
+  #     - key: VITE_API_URL
+  #       value: "https://resume-tailor-backend.onrender.com/api"

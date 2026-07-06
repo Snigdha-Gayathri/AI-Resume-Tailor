@@ -1,0 +1,46 @@
+# Git & documentation
+.git
+.gitignore
+README.md
+RENDER_DEPLOYMENT.md
+
+# Node / Frontend builds
+**/node_modules
+**/dist
+**/.vite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python / Backend builds & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+venv/
+ENV/
+
+# Environment files & local artifacts
+.env
+*.log
+.DS_Store
+/tmp
+*.pdf
+*.docx
